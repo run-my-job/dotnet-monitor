@@ -1,5 +1,6 @@
 name: 'Update release version'
-run-name: '[${{ github.ref_name }}] Update version to ${{ inputs.release_version }} ${{ inputs.release_type }}'
+run-name: '[${{ github.ref_name }}] Update version to ${{ inputs.release_version }}
+  ${{ inputs.release_type }}'
 
 on:
   workflow_dispatch:
@@ -10,10 +11,10 @@ on:
         default: 'preview'
         type: choice
         options:
-        - rtm
-        - rc
-        - preview
-        - alpha
+          - rtm
+          - rc
+          - preview
+          - alpha
       release_version:
         description: 'Release version'
         required: true
@@ -24,7 +25,7 @@ permissions: {}
 jobs:
   update-release-version:
     name: 'Update release version'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
@@ -101,7 +102,10 @@ jobs:
           files_to_commit: ${{ env.release_version_file }}
           title: '[${{ github.ref_name }}] Update release version'
           commit_message: update release information
-          body: Update release version for ${{ inputs.release_type }} ${{ inputs.release_version }}. This PR was auto generated and will not be automatically merged in.
-          branch_name: releaseVersion/${{ inputs.release_type }}-${{ inputs.release_version }}
+          body: Update release version for ${{ inputs.release_type }} ${{ 
+            inputs.release_version }}. This PR was auto generated and will not 
+            be automatically merged in.
+          branch_name: releaseVersion/${{ inputs.release_type }}-${{ 
+            inputs.release_version }}
           fail_if_files_unchanged: false
           auth_token: ${{ secrets.GITHUB_TOKEN }}

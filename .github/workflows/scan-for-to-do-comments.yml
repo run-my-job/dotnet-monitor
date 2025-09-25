@@ -11,8 +11,10 @@ permissions:
 
 jobs:
   scan-for-todo-issue:
-    if: startsWith(github.event.comment.body, '/TODO') && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
-    runs-on: ubuntu-latest
+    if: startsWith(github.event.comment.body, '/TODO') && 
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), 
+      github.event.comment.author_association)
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Generate artifacts
         run: |

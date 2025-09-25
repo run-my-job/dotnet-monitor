@@ -2,7 +2,7 @@ name: 'Sync branches'
 on:
   schedule:
     - cron: '0 0 * * 1' # Run at the start of every monday
-  workflow_dispatch: # Allow manually invoking this workflow
+  workflow_dispatch: null # Allow manually invoking this workflow
 
 permissions: {}
 
@@ -16,7 +16,7 @@ jobs:
       matrix:
         branch: ["release/8.x", "release/9.0", "release/9.x"]
     name: 'Sync non-code to ${{ matrix.branch }}'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
@@ -45,7 +45,8 @@ jobs:
           files_to_commit: "*"
           title: '[${{ matrix.branch }}] Sync non-code with ${{ env.base_branch }}'
           commit_message: sync non-code with ${{ env.base_branch }}
-          body: Sync non-code with ${{ env.base_branch }}. This PR was auto generated and will not be automatically merged in.
+          body: Sync non-code with ${{ env.base_branch }}. This PR was auto 
+            generated and will not be automatically merged in.
           branch_name: sync/${{ matrix.branch }}
           fail_if_files_unchanged: false
           labels: 'automatic-pr'
@@ -57,7 +58,7 @@ jobs:
       matrix:
         branch: ["feature/10.0"]
     name: 'Sync branch with ${{ matrix.branch }}'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
@@ -103,7 +104,8 @@ jobs:
           files_to_commit: "*"
           title: '[${{ matrix.branch }}] Sync branch with ${{ env.base_branch }}'
           commit_message: Restore branch-specific files
-          body: Sync branch with ${{ env.base_branch }}. This PR was auto generated and will not be automatically merged in.
+          body: Sync branch with ${{ env.base_branch }}. This PR was auto 
+            generated and will not be automatically merged in.
           branch_name: sync/${{ matrix.branch }}
           fail_if_files_unchanged: false
           always_create_pr: true

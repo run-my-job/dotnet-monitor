@@ -2,15 +2,14 @@ name: 'Check Learning Path Links'
 on:
   schedule: # Run once a month
     - cron: '0 0 1 * *'
-  workflow_dispatch:
+  workflow_dispatch: null
 
 permissions: {}
-  
 jobs:
   check-learning-path-links:
     if: github.repository == 'dotnet/dotnet-monitor'
     name: 'Check Learning Path Links'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
@@ -33,7 +32,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref:  ${{ env.prev_sha }}
+          ref: ${{ env.prev_sha }}
           path: prev
 
       - name: Get changed files
@@ -60,7 +59,9 @@ jobs:
           files_to_commit: --all -- :!prev
           title: "[REQUIRES MANUAL REVIEW] Update Learning Paths"
           commit_message: Update Learning Paths
-          body: This PR was auto generated and will not be automatically merged in - adjustments should be made manually as-needed.<br />${{ steps.check-links.outputs.outputText }}
+          body: This PR was auto generated and will not be automatically merged 
+            in - adjustments should be made manually as-needed.<br />${{ 
+            steps.check-links.outputs.outputText }}
           branch_name: learningPathUpdates/${{ github.sha }}
           fail_if_files_unchanged: true
           auth_token: ${{ secrets.GITHUB_TOKEN }}

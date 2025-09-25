@@ -9,7 +9,7 @@ permissions:
 jobs:
   spellcheck:
     name: Spellcheck
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout
@@ -17,29 +17,32 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: streetsidesoftware/cspell-action@69543c3f9f14d4fcc6004c7bee03c4d366f11d64
+      - uses: 
+          streetsidesoftware/cspell-action@69543c3f9f14d4fcc6004c7bee03c4d366f11d64
         name: Documentation spellcheck
         if: ${{ !cancelled() }}
         with:
-            files: '**/*.md'
-            inline: error
-            incremental_files_only: true
+          files: '**/*.md'
+          inline: error
+          incremental_files_only: true
 
-      - uses: streetsidesoftware/cspell-action@69543c3f9f14d4fcc6004c7bee03c4d366f11d64
+      - uses: 
+          streetsidesoftware/cspell-action@69543c3f9f14d4fcc6004c7bee03c4d366f11d64
         name: Resx spellcheck
         if: ${{ !cancelled() }}
         with:
-            files: 'src/**/*.resx'
-            inline: error
-            incremental_files_only: true
+          files: 'src/**/*.resx'
+          inline: error
+          incremental_files_only: true
 
-      - uses: streetsidesoftware/cspell-action@69543c3f9f14d4fcc6004c7bee03c4d366f11d64
+      - uses: 
+          streetsidesoftware/cspell-action@69543c3f9f14d4fcc6004c7bee03c4d366f11d64
         name: Source code spellcheck
         if: ${{ !cancelled() }}
         with:
-            files: 'src/**/*{.cs,.cpp,.h,.targets,.props,.*proj}'
-            inline: warning
-            incremental_files_only: true
+          files: 'src/**/*{.cs,.cpp,.h,.targets,.props,.*proj}'
+          inline: warning
+          incremental_files_only: true
             # Do not cause the gate to fail if potential typos in source code are found.
             # The signal-to-noise ratio here needs to be better understood first.
-            strict: false
+          strict: false

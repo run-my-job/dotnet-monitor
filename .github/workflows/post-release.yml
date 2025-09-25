@@ -21,7 +21,7 @@ permissions: {}
 jobs:
   calculate-supported-frameworks:
     name: 'Calculated supported frameworks'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     outputs:
       result: ${{ steps.scan.outputs.supported_frameworks }}
 
@@ -46,7 +46,7 @@ jobs:
 
   ensure-target-ref-exists:
     name: 'Ensure target ref exists'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
 
@@ -96,7 +96,7 @@ jobs:
   register-release-information:
     name: 'Register new release'
     needs: [calculate-supported-frameworks, ensure-target-ref-exists]
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
@@ -115,7 +115,8 @@ jobs:
           auth_token: ${{ secrets.GITHUB_TOKEN }}
           releases_json_file: ./.github/releases.json
           end_of_support_discussion_category: Announcements
-          supported_frameworks: ${{needs.calculate-supported-frameworks.outputs.result}}
+          supported_frameworks: 
+            ${{needs.calculate-supported-frameworks.outputs.result}}
 
       - name: Update releases.md
         uses: ./.github/actions/update-releases-md

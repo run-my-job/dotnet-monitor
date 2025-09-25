@@ -3,7 +3,7 @@ name: 'Cleanup releases'
 on:
   schedule: # Run once a week to detect and manage out-of-support versions.
     - cron: '0 0 * * 1'
-  workflow_dispatch:
+  workflow_dispatch: null
 
 permissions: {}
 
@@ -11,7 +11,7 @@ jobs:
   cleanup-release-information:
     if: github.repository == 'dotnet/dotnet-monitor'
     name: 'Cleanup releases'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
